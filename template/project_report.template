@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+      <meta charset="utf-8"/>
+      <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+      <title>{{TITLE}}</title>
+
+      <link href="third-party/css/bootstrap-grid.min.css" rel="stylesheet" media="screen"/>
+      <link href="third-party/css/jquery.datatables.min.css" type="text/css" />
+      <link href="css/report_frame.css" type="text/css" rel="stylesheet" />
+      <link href="css/stats.css" type="text/css" rel="stylesheet" />
+      <link href="css/table_report.css" type="text/css" rel="stylesheet" />
+      <script type="text/javascript" src="third-party/js/d3.v7.min.js"></script>
+      <script type="text/javascript" src="third-party/js/jquery-3.6.0.min.js"></script>
+      <script type="text/javascript" src="third-party/js/bootstrap.bundle.min.js"></script>
+      <script type="text/javascript" src="third-party/js/jquery.dataTables.min.js"></script>
+      <script type="text/javascript" src="js/report_frame.js"></script>
+      <script type="text/javascript" src="js/stats.js"></script>
+      <script type="text/javascript" src="js/treemap.js"></script>
+      <script type="text/javascript" src="js/project_report.js"></script>
+
+      <script type="text/javascript">
+         var modules = {{MODULES}};
+         $( function()
+         {
+            init_page( '{{COVERAGE}}', modules );
+         } );
+      </script>
+
+   </head>
+   <body>
+      <h1>{{PROJECT}}</h1>
+      <h3 class="coverage">Code Report</h3>
+
+      <div>
+         <table class="stats">
+            <tr>
+               <th>Lines</th>
+               <th>Hit</th>
+               <th>Missed</th>
+               <th>Coverage</th>
+               <td class="graph" rowspan="2"><svg xmlns="http://www.w3.org/2000/svg" height="1.5em" width="100%"></svg></td>
+            </tr>
+            <tr>
+               <td>{{TOTAL_LINES}}</td>
+               <td>{{EXECUTED_COUNT}}</td>
+               <td>{{NOT_EXECUTED_COUNT}}</td>
+               <td>{{COVERAGE}}</td>
+            </tr>
+         </table>
+      </div>
+
+      <br/>
+
+      <div id="report" class="container-fluid">
+         <div class="row">
+            <div class="col-4 treemap"></div>
+            <div class="col-8">
+               <table class="module_stats display">
+                  <thead>
+                     <tr>
+                        <th />
+                        <th>Lines</th>
+                        <th>Hit</th>
+                        <th>Missed</th>
+                        <th>Coverage</th>
+                        <th>Module</th>
+                     </tr>
+                  </thead>
+                  <tbody/>
+               </table>
+            </div>
+         </div>
+      </div>
+
+      <div class="footer">
+         <table width="100%">
+            <thead>
+               <tr>
+                  <th align="center">
+                     <small>Code Report (v{{VERSION}})</small>
+                  </th>
+               </tr>
+            </thead>
+         </table>
+      </div>
+   </body>
+</html>
