@@ -1,0 +1,683 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+   <Product Id="*" UpgradeCode="541386ac-1d6e-4dc6-9faa-1d297cae0aa5" Version="$(var.ProductVersion)" Language="1033" Name="Code Report" Manufacturer="Australia">
+      <Package InstallerVersion="300" Platform="x64" Compressed="yes" InstallPrivileges="elevated" />
+      <Media Id="1" Cabinet="lucid_code_report.cab" EmbedCab="yes" />
+
+      <Directory Id="TARGETDIR" Name="SourceDir">
+         <Directory Id="ProgramFiles64Folder">
+            <Directory Id="LUCIDDIR" Name="Lucid">
+               <Directory Id="INSTALLDIR" Name="code_report">
+                  <Directory Id="BINDIR"    Name="bin" />
+                  <Directory Id="TEMPLDIR"  Name="template" />
+                  <Directory Id="WWWDIR"    Name="www">
+                     <Directory Id="WWWJSDIR" Name="js" />
+                     <Directory Id="WWWCSSDIR" Name="css" />
+                     <Directory Id="WWWTPDIR" Name="third-party">
+                        <Directory Id="WWWTPJSDIR" Name="js" />
+                        <Directory Id="WWWTPCSSDIR" Name="css" />
+                        <Directory Id="WWWTPTHEMESDIR" Name="themes" />
+                     </Directory>
+                  </Directory>
+               </Directory>
+            </Directory>
+         </Directory>
+      </Directory>
+
+      <DirectoryRef Id="BINDIR">
+
+         <Component Id="ds_util.dll" Win64="yes" Guid="dacd8805-e622-4f13-8206-e841d51515bc">
+            <File Id="ds_util.dll" Source="build/third-party/Lucid.Datenstrom/native/bin/x64/ds_util.dll" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+      </DirectoryRef>
+
+      <DirectoryRef Id="BINDIR">
+
+         <Component Id="rk_http.dll" Win64="yes" Guid="e68b3eee-e950-4010-9137-8d92105004a9">
+            <File Id="rk_http.dll" Source="build/third-party/Lucid.Retkadro/native/bin/rk_http.dll" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="rk_util.dll" Win64="yes" Guid="ef022a0c-028a-4ff7-adeb-759d1ddcaa69">
+            <File Id="rk_util.dll" Source="build/third-party/Lucid.Retkadro/native/bin/rk_util.dll" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+      </DirectoryRef>
+
+      <DirectoryRef Id="BINDIR">
+
+         <Component Id="lucid_code_report.exe" Win64="yes" Guid="e3efa5b0-3107-47fa-a9f7-26a05c983b06">
+            <File Id="lucid_code_report.exe" Source="build/src/code_report/Release/lucid_code_report.exe" KeyPath="yes" Checksum="yes"/>
+            <Environment Id="PATH" Name="PATH" Value="[BINDIR]" Permanent="yes" Part="last" Action="set" System="yes" />
+         </Component>
+
+      </DirectoryRef>
+
+      <DirectoryRef Id="TEMPLDIR">
+
+         <Component Id="file_report.template" Win64="yes" Guid="d766c7e2-a344-427e-a17a-677376f8c17d">
+            <File Id="file_report.template" Source="template/file_report.template" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="module_report.template" Win64="yes" Guid="44f1b0fd-201c-4539-9e5d-45e20d004a10">
+            <File Id="module_report.template" Source="template/module_report.template" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="project_report.template" Win64="yes" Guid="ff3c27cc-8da6-44a9-b120-6a3593ace989">
+            <File Id="project_report.template" Source="template/project_report.template" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+      </DirectoryRef>
+
+      <DirectoryRef Id="WWWCSSDIR">
+
+         <Component Id="file_report.css" Guid="ee606fe4-6230-4a40-8e91-9a87f18605eb">
+            <File Id="file_report.css" Source="www/css/file_report.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="report_frame.css" Guid="6d1de7e2-409c-438a-877f-5f8a4c8d3aab">
+            <File Id="report_frame.css" Source="www/css/report_frame.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="stats.css" Guid="2d3615b5-f66b-4169-a613-dd40a24627e4">
+            <File Id="stats.css" Source="www/css/stats.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="table_report.css" Guid="0b63348c-e719-42f2-8f4d-ab50d0679e44">
+            <File Id="table_report.css" Source="www/css/table_report.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+      </DirectoryRef>
+
+      <DirectoryRef Id="WWWJSDIR">
+
+         <Component Id="file_report.js" Guid="5fc3788e-7542-4179-98a0-4f85a8fab786">
+            <File Id="file_report.js" Source="www/js/file_report.js" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="module_report.js" Guid="ff8b4abe-846b-4042-8ce5-cb447f27f8ea">
+            <File Id="module_report.js" Source="www/js/module_report.js" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="project_report.js" Guid="4e9cc0c7-69f9-419e-8f68-f5bc49f36a5a">
+            <File Id="project_report.js" Source="www/js/project_report.js" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="report_frame.js" Guid="a95c0487-2ed0-41ef-985c-6e124ef6d38d">
+            <File Id="report_frame.js" Source="www/js/report_frame.js" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="stats.js" Guid="d1dc6014-4acd-45ef-8718-61c67ed22c1a">
+            <File Id="stats.js" Source="www/js/stats.js" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="treemap.js" Guid="3fd668b8-44cc-4d1b-9edb-4c977f44c108">
+            <File Id="treemap.js" Source="www/js/treemap.js" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+      </DirectoryRef>
+
+      <DirectoryRef Id="WWWTPCSSDIR">
+
+         <Component Id="bootstrap_grid.min.css" Guid="4a37f7fb-e249-4928-a67a-18a2d66d6735">
+            <File Id="bootstrap_grid.min.css" Source="www/third-party/css/bootstrap-grid.min.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="jquery.dataTables.min.css" Guid="f3f13dde-da49-45c4-a235-929971e34866">
+            <File Id="jquery.dataTables.min.css" Source="www/third-party/css/jquery.dataTables.min.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism.css" Guid="88e028d7-9307-44c1-9b3f-c5ac9b073b00">
+            <File Id="prism.css" Source="www/third-party/css/prism.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+      </DirectoryRef>
+
+      <DirectoryRef Id="WWWTPJSDIR">
+
+         <Component Id="bootstrap.bundle.min.js" Guid="f9769708-b713-4fda-ae12-39940ad0ec27">
+            <File Id="bootstrap.bundle.min.js" Source="www/third-party/js/bootstrap.bundle.min.js" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="d3.v7.min.js" Guid="e52d2b28-4bd7-47ab-b5c6-20f9ed4d3c2d">
+            <File Id="d3.v7.min.js" Source="www/third-party/js/d3.v7.min.js" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="jquery.dataTables.min.js" Guid="ea245946-33ca-4187-9dd7-c2e6bcdba4c4">
+            <File Id="jquery.dataTables.min.js" Source="www/third-party/js/jquery.dataTables.min.js" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="jquery_3.6.0.min.js" Guid="fad567fa-d75e-4fcb-a880-0118c1230970">
+            <File Id="jquery_3.6.0.min.js" Source="www/third-party/js/jquery-3.6.0.min.js" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism.js" Guid="ffeb573a-4c02-4859-8af4-1e00f7bd0a3d">
+            <File Id="prism.js" Source="www/third-party/js/prism.js" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+      </DirectoryRef>
+
+      <DirectoryRef Id="WWWTPTHEMESDIR">
+
+         <Component Id="prism_theme.css" Guid="15494f3e-a770-44f2-9b4e-75b0d362dcf6">
+            <File Id="prism_theme.css" Source="www/third-party/themes/prism.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_a11y_dark.css" Guid="da1602ce-b5ce-4715-816d-d7ea6e1c7a08">
+            <File Id="prism_a11y_dark.css" Source="www/third-party/themes/prism-a11y-dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_atom_dark.css" Guid="c28a302e-3769-4a62-9595-ddbbd1d7db00">
+            <File Id="prism_atom_dark.css" Source="www/third-party/themes/prism-atom-dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_3024.dark.css" Guid="e52b7879-5b73-4081-a283-98bfb4bb34ee">
+            <File Id="prism_base16_3024.dark.css" Source="www/third-party/themes/prism-base16-3024.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_apathy.dark.css" Guid="dd83f1e8-8ecf-4349-af64-9a0513e79e93">
+            <File Id="prism_base16_apathy.dark.css" Source="www/third-party/themes/prism-base16-apathy.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_ashes.dark.css" Guid="cd3411fc-948d-4b9d-8eb7-c8c0d9699333">
+            <File Id="prism_base16_ashes.dark.css" Source="www/third-party/themes/prism-base16-ashes.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_ateliercave.dark.css" Guid="2a675708-be79-4e50-bbb2-1d54de848ab8">
+            <File Id="prism_base16_ateliercave.dark.css" Source="www/third-party/themes/prism-base16-ateliercave.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_ateliercave.light.css" Guid="66ef96bf-a439-40ca-8915-34ed7b283635">
+            <File Id="prism_base16_ateliercave.light.css" Source="www/third-party/themes/prism-base16-ateliercave.light.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_atelierdune.dark.css" Guid="118af6bf-d59b-42b6-9241-8a46e744a931">
+            <File Id="prism_base16_atelierdune.dark.css" Source="www/third-party/themes/prism-base16-atelierdune.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_atelierdune.light.css" Guid="3148f9c3-0633-48bf-afee-a0194ad53a40">
+            <File Id="prism_base16_atelierdune.light.css" Source="www/third-party/themes/prism-base16-atelierdune.light.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_atelierestuary.dark.css" Guid="0b4dfc02-3364-499d-a47f-42b318b4a723">
+            <File Id="prism_base16_atelierestuary.dark.css" Source="www/third-party/themes/prism-base16-atelierestuary.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_atelierestuary.light.css" Guid="3c2b8d34-3d18-4b96-8259-ff99e5886a1f">
+            <File Id="prism_base16_atelierestuary.light.css" Source="www/third-party/themes/prism-base16-atelierestuary.light.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_atelierforest.dark.css" Guid="67bdcfac-681a-49e5-bfef-f452753b5995">
+            <File Id="prism_base16_atelierforest.dark.css" Source="www/third-party/themes/prism-base16-atelierforest.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_atelierforest.light.css" Guid="30a95e3f-abde-4566-9e47-15e0056b2036">
+            <File Id="prism_base16_atelierforest.light.css" Source="www/third-party/themes/prism-base16-atelierforest.light.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_atelierheath.dark.css" Guid="bcf391d1-364d-4c45-8d48-395022ac47bf">
+            <File Id="prism_base16_atelierheath.dark.css" Source="www/third-party/themes/prism-base16-atelierheath.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_atelierheath.light.css" Guid="7fe84bc0-53de-4c11-a38e-1015d6daadb4">
+            <File Id="prism_base16_atelierheath.light.css" Source="www/third-party/themes/prism-base16-atelierheath.light.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_atelierlakeside.dark.css" Guid="82ebe289-111d-41c3-8ca8-e85d8787e132">
+            <File Id="prism_base16_atelierlakeside.dark.css" Source="www/third-party/themes/prism-base16-atelierlakeside.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_atelierlakeside.light.css" Guid="7a308a71-89e7-461a-b611-870d414e7419">
+            <File Id="prism_base16_atelierlakeside.light.css" Source="www/third-party/themes/prism-base16-atelierlakeside.light.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_atelierplateau.dark.css" Guid="1dddfb38-41f4-4541-ace4-bf2d1adf788a">
+            <File Id="prism_base16_atelierplateau.dark.css" Source="www/third-party/themes/prism-base16-atelierplateau.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_atelierplateau.light.css" Guid="85d5cc94-873f-4604-b2ef-018d3a5d6c1f">
+            <File Id="prism_base16_atelierplateau.light.css" Source="www/third-party/themes/prism-base16-atelierplateau.light.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_ateliersavanna.dark.css" Guid="c97879dd-1a46-49ac-a464-bee398d5236e">
+            <File Id="prism_base16_ateliersavanna.dark.css" Source="www/third-party/themes/prism-base16-ateliersavanna.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_ateliersavanna.light.css" Guid="692a1c93-f951-47a0-9795-c02cf16b97de">
+            <File Id="prism_base16_ateliersavanna.light.css" Source="www/third-party/themes/prism-base16-ateliersavanna.light.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_atelierseaside.dark.css" Guid="e5f65322-b47d-437d-a423-24590038e1cf">
+            <File Id="prism_base16_atelierseaside.dark.css" Source="www/third-party/themes/prism-base16-atelierseaside.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_atelierseaside.light.css" Guid="1a4f9428-0a6a-4fd8-b40f-86a11fc06755">
+            <File Id="prism_base16_atelierseaside.light.css" Source="www/third-party/themes/prism-base16-atelierseaside.light.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_ateliersulphurpool.dark.css" Guid="552fe7b8-a603-4090-8056-b9c2153b8d00">
+            <File Id="prism_base16_ateliersulphurpool.dark.css" Source="www/third-party/themes/prism-base16-ateliersulphurpool.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_ateliersulphurpool.light.css" Guid="d3101168-2fa8-4f91-91a3-0846b1854f1e">
+            <File Id="prism_base16_ateliersulphurpool.light.css" Source="www/third-party/themes/prism-base16-ateliersulphurpool.light.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_bespin.dark.css" Guid="22e4d155-5725-4d1d-81a6-832c00c3f9b4">
+            <File Id="prism_base16_bespin.dark.css" Source="www/third-party/themes/prism-base16-bespin.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_brewer.dark.css" Guid="b9da181a-c017-4473-82d4-d7ec4b4763fe">
+            <File Id="prism_base16_brewer.dark.css" Source="www/third-party/themes/prism-base16-brewer.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_bright.dark.css" Guid="c990d495-448d-4264-b51f-63b199e6e27b">
+            <File Id="prism_base16_bright.dark.css" Source="www/third-party/themes/prism-base16-bright.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_chalk.dark.css" Guid="8983fa09-e23b-447f-a688-29b84005360d">
+            <File Id="prism_base16_chalk.dark.css" Source="www/third-party/themes/prism-base16-chalk.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_colors.dark.css" Guid="41c87fde-d7e8-47d2-b1ed-5cfb3322d664">
+            <File Id="prism_base16_colors.dark.css" Source="www/third-party/themes/prism-base16-colors.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_default.dark.css" Guid="3e6b9599-ef92-4e83-9650-4a49ebc7f6fe">
+            <File Id="prism_base16_default.dark.css" Source="www/third-party/themes/prism-base16-default.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_eighties.dark.css" Guid="b4d8d6ec-28e3-48a4-a486-913f115fa6fa">
+            <File Id="prism_base16_eighties.dark.css" Source="www/third-party/themes/prism-base16-eighties.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_embers.dark.css" Guid="42dcc069-e166-4920-acb0-4f8421fcaa6d">
+            <File Id="prism_base16_embers.dark.css" Source="www/third-party/themes/prism-base16-embers.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_flat.dark.css" Guid="519bea69-5885-42de-901d-c72b02e883f3">
+            <File Id="prism_base16_flat.dark.css" Source="www/third-party/themes/prism-base16-flat.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_google.light.css" Guid="603266a0-663a-476e-a75c-fa8988f60747">
+            <File Id="prism_base16_google.light.css" Source="www/third-party/themes/prism-base16-google.light.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_grayscale.dark.css" Guid="701fdc83-7cab-4044-9fd1-a93260cedb7b">
+            <File Id="prism_base16_grayscale.dark.css" Source="www/third-party/themes/prism-base16-grayscale.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_greenscreen.dark.css" Guid="469dd091-e7f0-47f2-b154-f863867579b3">
+            <File Id="prism_base16_greenscreen.dark.css" Source="www/third-party/themes/prism-base16-greenscreen.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_harmonic16.dark.css" Guid="d552cb1f-5213-4bd2-854f-83bfb5340a54">
+            <File Id="prism_base16_harmonic16.dark.css" Source="www/third-party/themes/prism-base16-harmonic16.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_hopscotch.dark.css" Guid="9137d11c-a855-4dd4-975b-6ec1f48b89c4">
+            <File Id="prism_base16_hopscotch.dark.css" Source="www/third-party/themes/prism-base16-hopscotch.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_isotope.dark.css" Guid="15eb5952-d2f7-4f03-9948-88e2db309401">
+            <File Id="prism_base16_isotope.dark.css" Source="www/third-party/themes/prism-base16-isotope.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_londontube.dark.css" Guid="0df697a4-8720-448e-82b2-d7d1b5b06d86">
+            <File Id="prism_base16_londontube.dark.css" Source="www/third-party/themes/prism-base16-londontube.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_marrakesh.dark.css" Guid="f298bc35-052e-4c01-8fdc-2321af5c33fd">
+            <File Id="prism_base16_marrakesh.dark.css" Source="www/third-party/themes/prism-base16-marrakesh.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_mocha.dark.css" Guid="6e9f9059-3d3c-4ccc-b3cf-41b16a4a485c">
+            <File Id="prism_base16_mocha.dark.css" Source="www/third-party/themes/prism-base16-mocha.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_monokai.dark.css" Guid="1a0f2b86-c38b-4c5b-b930-4f876b0df57b">
+            <File Id="prism_base16_monokai.dark.css" Source="www/third-party/themes/prism-base16-monokai.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_ocean.dark.css" Guid="c6763f35-3a3c-44bb-9eab-662f789b3bda">
+            <File Id="prism_base16_ocean.dark.css" Source="www/third-party/themes/prism-base16-ocean.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_paraiso.dark.css" Guid="8874627a-eb39-4455-9e71-82553c4feb73">
+            <File Id="prism_base16_paraiso.dark.css" Source="www/third-party/themes/prism-base16-paraiso.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_pop.dark.css" Guid="d47422c4-017b-41a2-91b2-a7fff7552fad">
+            <File Id="prism_base16_pop.dark.css" Source="www/third-party/themes/prism-base16-pop.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_railscasts.dark.css" Guid="8da4bb14-3695-48de-a905-b31ec94e02cf">
+            <File Id="prism_base16_railscasts.dark.css" Source="www/third-party/themes/prism-base16-railscasts.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_shapeshifter.dark.css" Guid="748733c5-9ed7-404e-a223-238ff2ed8e2e">
+            <File Id="prism_base16_shapeshifter.dark.css" Source="www/third-party/themes/prism-base16-shapeshifter.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_solarized.dark.css" Guid="0f6619ef-d38e-44a3-beea-bf373549c9cd">
+            <File Id="prism_base16_solarized.dark.css" Source="www/third-party/themes/prism-base16-solarized.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_solarized.light.css" Guid="c5b3a390-6a68-4749-b078-e570e0c6fd60">
+            <File Id="prism_base16_solarized.light.css" Source="www/third-party/themes/prism-base16-solarized.light.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_summerfruit.dark.css" Guid="92fc5706-d4d3-4bf9-9754-edd8957921f8">
+            <File Id="prism_base16_summerfruit.dark.css" Source="www/third-party/themes/prism-base16-summerfruit.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_tomorrow.dark.css" Guid="6d9d3271-cd71-4557-809d-c3a4e1caf66f">
+            <File Id="prism_base16_tomorrow.dark.css" Source="www/third-party/themes/prism-base16-tomorrow.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_base16_twilight.dark.css" Guid="ada3fe6f-d900-4fdf-aa28-ce90a3005c63">
+            <File Id="prism_base16_twilight.dark.css" Source="www/third-party/themes/prism-base16-twilight.dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_cb.css" Guid="db287287-3660-4826-bebc-5f73c32d1714">
+            <File Id="prism_cb.css" Source="www/third-party/themes/prism-cb.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_coldark_cold.css" Guid="f8fac3d8-afbd-4aeb-9dc9-ef0480467ca0">
+            <File Id="prism_coldark_cold.css" Source="www/third-party/themes/prism-coldark-cold.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_coldark_dark.css" Guid="3d1d3569-1791-4e21-9438-60051faa2ab7">
+            <File Id="prism_coldark_dark.css" Source="www/third-party/themes/prism-coldark-dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_coy.css" Guid="7f546e52-938c-474e-b6a7-ba020aebc1da">
+            <File Id="prism_coy.css" Source="www/third-party/themes/prism-coy.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_coy_without_shadows.css" Guid="bcf16dcd-54cc-40c4-88aa-07d720cfadbd">
+            <File Id="prism_coy_without_shadows.css" Source="www/third-party/themes/prism-coy-without-shadows.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_darcula.css" Guid="01a08866-954e-4854-a053-0fe1f6aafa63">
+            <File Id="prism_darcula.css" Source="www/third-party/themes/prism-darcula.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_dark.css" Guid="5fa991dc-d70d-45e3-ba51-cb4243bc902f">
+            <File Id="prism_dark.css" Source="www/third-party/themes/prism-dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_dracula.css" Guid="450e5515-3ebf-461e-9c15-6e1fa57dd854">
+            <File Id="prism_dracula.css" Source="www/third-party/themes/prism-dracula.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_duotone_dark.css" Guid="b66370b2-a5dd-447b-988e-5b3131589031">
+            <File Id="prism_duotone_dark.css" Source="www/third-party/themes/prism-duotone-dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_duotone_earth.css" Guid="1b6b3fdc-458a-4fe8-83ac-b5d1d179ded6">
+            <File Id="prism_duotone_earth.css" Source="www/third-party/themes/prism-duotone-earth.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_duotone_forest.css" Guid="32fcccf5-3057-4638-8bde-e81c5715b7d8">
+            <File Id="prism_duotone_forest.css" Source="www/third-party/themes/prism-duotone-forest.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_duotone_light.css" Guid="a9fbc312-c89e-49b4-b697-3b8a525c7913">
+            <File Id="prism_duotone_light.css" Source="www/third-party/themes/prism-duotone-light.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_duotone_sea.css" Guid="27810665-f876-42f0-8e17-1e5c89bd91d5">
+            <File Id="prism_duotone_sea.css" Source="www/third-party/themes/prism-duotone-sea.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_duotone_space.css" Guid="e134f8cc-ace4-46b5-8028-f5743e2b66fb">
+            <File Id="prism_duotone_space.css" Source="www/third-party/themes/prism-duotone-space.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_funky.css" Guid="1b0ec8ad-46c8-44ca-8124-60036ce645e2">
+            <File Id="prism_funky.css" Source="www/third-party/themes/prism-funky.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_ghcolors.css" Guid="531adef6-546d-4955-99f4-c74779b1034a">
+            <File Id="prism_ghcolors.css" Source="www/third-party/themes/prism-ghcolors.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_gruvbox_dark.css" Guid="a2f3b000-1601-479c-91f6-84de02c0e669">
+            <File Id="prism_gruvbox_dark.css" Source="www/third-party/themes/prism-gruvbox-dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_gruvbox_light.css" Guid="a00e8c2f-5cbf-4bc6-a938-93a9a7416339">
+            <File Id="prism_gruvbox_light.css" Source="www/third-party/themes/prism-gruvbox-light.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_holi_theme.css" Guid="bb7733ef-4b8e-4904-9a95-69f70c82768b">
+            <File Id="prism_holi_theme.css" Source="www/third-party/themes/prism-holi-theme.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_hopscotch.css" Guid="a56851da-333b-48e2-bc82-21ec5e587d60">
+            <File Id="prism_hopscotch.css" Source="www/third-party/themes/prism-hopscotch.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_laserwave.css" Guid="fc8d03a5-46b1-475b-9f8b-1e61266278bc">
+            <File Id="prism_laserwave.css" Source="www/third-party/themes/prism-laserwave.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_lucario.css" Guid="9cb55c20-bbd1-474a-a5f4-b92efa7f8dd7">
+            <File Id="prism_lucario.css" Source="www/third-party/themes/prism-lucario.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_material_dark.css" Guid="947f88fb-b838-4504-951b-e061cb301555">
+            <File Id="prism_material_dark.css" Source="www/third-party/themes/prism-material-dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_material_light.css" Guid="15064de5-534a-4564-b682-3dfa89e31942">
+            <File Id="prism_material_light.css" Source="www/third-party/themes/prism-material-light.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_material_oceanic.css" Guid="1d822df4-cf8d-44f1-93bd-e86e7c694cf5">
+            <File Id="prism_material_oceanic.css" Source="www/third-party/themes/prism-material-oceanic.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_night_owl.css" Guid="6b75c8af-7963-41cb-8123-7c2b55c6a526">
+            <File Id="prism_night_owl.css" Source="www/third-party/themes/prism-night-owl.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_nord.css" Guid="68170819-a70f-423d-a69a-dcdeddde36b3">
+            <File Id="prism_nord.css" Source="www/third-party/themes/prism-nord.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_okaidia.css" Guid="35445ab1-4426-44d3-b5b7-2ee5624a2905">
+            <File Id="prism_okaidia.css" Source="www/third-party/themes/prism-okaidia.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_one_dark.css" Guid="a0728130-0806-49c6-bd51-b4d19986d32d">
+            <File Id="prism_one_dark.css" Source="www/third-party/themes/prism-one-dark.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_one_light.css" Guid="2faf47c4-9ddb-4cb3-9050-e5348ce7751c">
+            <File Id="prism_one_light.css" Source="www/third-party/themes/prism-one-light.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_pojoaque.css" Guid="f29cb8e8-441a-4f01-ba84-7e6469950062">
+            <File Id="prism_pojoaque.css" Source="www/third-party/themes/prism-pojoaque.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_shades_of_purple.css" Guid="4ce913a5-03fb-433e-9c44-6147c0d58511">
+            <File Id="prism_shades_of_purple.css" Source="www/third-party/themes/prism-shades-of-purple.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_solarized_dark_atom.css" Guid="152ae066-1ea3-4c68-a052-e83124e7c8d5">
+            <File Id="prism_solarized_dark_atom.css" Source="www/third-party/themes/prism-solarized-dark-atom.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_solarizedlight.css" Guid="34a45e37-c0c6-44e3-8aeb-e49280d9b9ab">
+            <File Id="prism_solarizedlight.css" Source="www/third-party/themes/prism-solarizedlight.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_synthwave84.css" Guid="3edcbdae-e5bd-41ea-bba0-20c5c4bd3a0a">
+            <File Id="prism_synthwave84.css" Source="www/third-party/themes/prism-synthwave84.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_tomorrow.css" Guid="41d47090-6f6e-4127-ad28-3a6752f09598">
+            <File Id="prism_tomorrow.css" Source="www/third-party/themes/prism-tomorrow.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_twilight.css" Guid="d625e059-240c-4651-9713-d8101f30f3b1">
+            <File Id="prism_twilight.css" Source="www/third-party/themes/prism-twilight.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_vs.css" Guid="d5283059-c80e-498f-8c57-6fef8a892ffd">
+            <File Id="prism_vs.css" Source="www/third-party/themes/prism-vs.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_vsc_dark_plus.css" Guid="ae1c722a-4507-49e9-bb19-0fa13807c736">
+            <File Id="prism_vsc_dark_plus.css" Source="www/third-party/themes/prism-vsc-dark-plus.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_xonokai.css" Guid="38b37553-f603-4fcf-8294-a4ed65a65b4f">
+            <File Id="prism_xonokai.css" Source="www/third-party/themes/prism-xonokai.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+         <Component Id="prism_z_touch.css" Guid="d1864b7d-e09e-43cc-b592-354eb6c5f5d1">
+            <File Id="prism_z_touch.css" Source="www/third-party/themes/prism-z-touch.css" KeyPath="yes" Checksum="yes"/>
+         </Component>
+
+      </DirectoryRef>
+
+      <Feature Id="LucidCodeReport" Title="Code Report" Level="1">
+
+         <ComponentRef Id="ds_util.dll" />
+
+         <ComponentRef Id="rk_http.dll" />
+         <ComponentRef Id="rk_util.dll" />
+
+         <ComponentRef Id="lucid_code_report.exe" />
+
+         <ComponentRef Id="file_report.template" />
+         <ComponentRef Id="module_report.template" />
+         <ComponentRef Id="project_report.template" />
+
+         <ComponentRef Id="file_report.css" />
+         <ComponentRef Id="report_frame.css" />
+         <ComponentRef Id="stats.css" />
+         <ComponentRef Id="table_report.css" />
+
+         <ComponentRef Id="file_report.js" />
+         <ComponentRef Id="module_report.js" />
+         <ComponentRef Id="project_report.js" />
+         <ComponentRef Id="report_frame.js" />
+         <ComponentRef Id="stats.js" />
+         <ComponentRef Id="treemap.js" />
+
+         <ComponentRef Id="bootstrap_grid.min.css" />
+         <ComponentRef Id="jquery.dataTables.min.css" />
+         <ComponentRef Id="prism.css" />
+
+         <ComponentRef Id="bootstrap.bundle.min.js" />
+         <ComponentRef Id="d3.v7.min.js" />
+         <ComponentRef Id="jquery.dataTables.min.js" />
+         <ComponentRef Id="jquery_3.6.0.min.js" />
+         <ComponentRef Id="prism.js" />
+
+         <ComponentRef Id="prism_theme.css" />
+         <ComponentRef Id="prism_a11y_dark.css" />
+         <ComponentRef Id="prism_atom_dark.css" />
+         <ComponentRef Id="prism_base16_3024.dark.css" />
+         <ComponentRef Id="prism_base16_apathy.dark.css" />
+         <ComponentRef Id="prism_base16_ashes.dark.css" />
+         <ComponentRef Id="prism_base16_ateliercave.dark.css" />
+         <ComponentRef Id="prism_base16_ateliercave.light.css" />
+         <ComponentRef Id="prism_base16_atelierdune.dark.css" />
+         <ComponentRef Id="prism_base16_atelierdune.light.css" />
+         <ComponentRef Id="prism_base16_atelierestuary.dark.css" />
+         <ComponentRef Id="prism_base16_atelierestuary.light.css" />
+         <ComponentRef Id="prism_base16_atelierforest.dark.css" />
+         <ComponentRef Id="prism_base16_atelierforest.light.css" />
+         <ComponentRef Id="prism_base16_atelierheath.dark.css" />
+         <ComponentRef Id="prism_base16_atelierheath.light.css" />
+         <ComponentRef Id="prism_base16_atelierlakeside.dark.css" />
+         <ComponentRef Id="prism_base16_atelierlakeside.light.css" />
+         <ComponentRef Id="prism_base16_atelierplateau.dark.css" />
+         <ComponentRef Id="prism_base16_atelierplateau.light.css" />
+         <ComponentRef Id="prism_base16_ateliersavanna.dark.css" />
+         <ComponentRef Id="prism_base16_ateliersavanna.light.css" />
+         <ComponentRef Id="prism_base16_atelierseaside.dark.css" />
+         <ComponentRef Id="prism_base16_atelierseaside.light.css" />
+         <ComponentRef Id="prism_base16_ateliersulphurpool.dark.css" />
+         <ComponentRef Id="prism_base16_ateliersulphurpool.light.css" />
+         <ComponentRef Id="prism_base16_bespin.dark.css" />
+         <ComponentRef Id="prism_base16_brewer.dark.css" />
+         <ComponentRef Id="prism_base16_bright.dark.css" />
+         <ComponentRef Id="prism_base16_chalk.dark.css" />
+         <ComponentRef Id="prism_base16_colors.dark.css" />
+         <ComponentRef Id="prism_base16_default.dark.css" />
+         <ComponentRef Id="prism_base16_eighties.dark.css" />
+         <ComponentRef Id="prism_base16_embers.dark.css" />
+         <ComponentRef Id="prism_base16_flat.dark.css" />
+         <ComponentRef Id="prism_base16_google.light.css" />
+         <ComponentRef Id="prism_base16_grayscale.dark.css" />
+         <ComponentRef Id="prism_base16_greenscreen.dark.css" />
+         <ComponentRef Id="prism_base16_harmonic16.dark.css" />
+         <ComponentRef Id="prism_base16_hopscotch.dark.css" />
+         <ComponentRef Id="prism_base16_isotope.dark.css" />
+         <ComponentRef Id="prism_base16_londontube.dark.css" />
+         <ComponentRef Id="prism_base16_marrakesh.dark.css" />
+         <ComponentRef Id="prism_base16_mocha.dark.css" />
+         <ComponentRef Id="prism_base16_monokai.dark.css" />
+         <ComponentRef Id="prism_base16_ocean.dark.css" />
+         <ComponentRef Id="prism_base16_paraiso.dark.css" />
+         <ComponentRef Id="prism_base16_pop.dark.css" />
+         <ComponentRef Id="prism_base16_railscasts.dark.css" />
+         <ComponentRef Id="prism_base16_shapeshifter.dark.css" />
+         <ComponentRef Id="prism_base16_solarized.dark.css" />
+         <ComponentRef Id="prism_base16_solarized.light.css" />
+         <ComponentRef Id="prism_base16_summerfruit.dark.css" />
+         <ComponentRef Id="prism_base16_tomorrow.dark.css" />
+         <ComponentRef Id="prism_base16_twilight.dark.css" />
+         <ComponentRef Id="prism_cb.css" />
+         <ComponentRef Id="prism_coldark_cold.css" />
+         <ComponentRef Id="prism_coldark_dark.css" />
+         <ComponentRef Id="prism_coy.css" />
+         <ComponentRef Id="prism_coy_without_shadows.css" />
+         <ComponentRef Id="prism_darcula.css" />
+         <ComponentRef Id="prism_dark.css" />
+         <ComponentRef Id="prism_dracula.css" />
+         <ComponentRef Id="prism_duotone_dark.css" />
+         <ComponentRef Id="prism_duotone_earth.css" />
+         <ComponentRef Id="prism_duotone_forest.css" />
+         <ComponentRef Id="prism_duotone_light.css" />
+         <ComponentRef Id="prism_duotone_sea.css" />
+         <ComponentRef Id="prism_duotone_space.css" />
+         <ComponentRef Id="prism_funky.css" />
+         <ComponentRef Id="prism_ghcolors.css" />
+         <ComponentRef Id="prism_gruvbox_dark.css" />
+         <ComponentRef Id="prism_gruvbox_light.css" />
+         <ComponentRef Id="prism_holi_theme.css" />
+         <ComponentRef Id="prism_hopscotch.css" />
+         <ComponentRef Id="prism_laserwave.css" />
+         <ComponentRef Id="prism_lucario.css" />
+         <ComponentRef Id="prism_material_dark.css" />
+         <ComponentRef Id="prism_material_light.css" />
+         <ComponentRef Id="prism_material_oceanic.css" />
+         <ComponentRef Id="prism_night_owl.css" />
+         <ComponentRef Id="prism_nord.css" />
+         <ComponentRef Id="prism_okaidia.css" />
+         <ComponentRef Id="prism_one_dark.css" />
+         <ComponentRef Id="prism_one_light.css" />
+         <ComponentRef Id="prism_pojoaque.css" />
+         <ComponentRef Id="prism_shades_of_purple.css" />
+         <ComponentRef Id="prism_solarized_dark_atom.css" />
+         <ComponentRef Id="prism_solarizedlight.css" />
+         <ComponentRef Id="prism_synthwave84.css" />
+         <ComponentRef Id="prism_tomorrow.css" />
+         <ComponentRef Id="prism_twilight.css" />
+         <ComponentRef Id="prism_vs.css" />
+         <ComponentRef Id="prism_vsc_dark_plus.css" />
+         <ComponentRef Id="prism_xonokai.css" />
+         <ComponentRef Id="prism_z_touch.css" />
+
+      </Feature>
+
+   </Product>
+</Wix>

@@ -1,0 +1,6 @@
+add_subdirectory( coverage )
+add_subdirectory( template )
+add_subdirectory( types )
+add_subdirectory( utils )
+add_subdirectory( params )
+add_subdirectory( code_report )
