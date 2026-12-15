@@ -16,7 +16,7 @@ target_link_libraries( ${TARGET}
 )
 
 target_compile_definitions( ${TARGET} PUBLIC 
-   GCOV_JSON_GZ="${CMAKE_SOURCE_DIR}/data/escape.cpp.gcov.json.gz" 
+   GCOV_JSON="${CMAKE_SOURCE_DIR}/data/gcov.json" 
 )
 
 if ( WIN32 )
