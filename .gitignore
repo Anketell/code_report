@@ -1,9 +1,11 @@
 debug
 release
+coverage
 build
 build32
 build64
 output
+.vscode
 *.db
 *.csv
 *.exe
